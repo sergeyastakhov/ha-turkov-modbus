@@ -1,0 +1,127 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TURKOV Modbus",
+        "menu_options": {
+          "serial": "Serial port",
+          "tcp": "Network"
+        }
+      },
+      "serial": {
+        "title": "Connect over a serial port",
+        "description": "Enter the RTU link of the ventilation unit.",
+        "data": {
+          "device": "Serial port",
+          "baudrate": "Baud rate",
+          "parity": "Parity",
+          "stopbits": "Stop bits",
+          "unit_id": "Bus address"
+        },
+        "data_description": {
+          "device": "Port connected to the TURKOV unit.",
+          "baudrate": "Factory setting is 9600.",
+          "parity": "Factory setting is none.",
+          "stopbits": "Factory setting is one.",
+          "unit_id": "Address 1–247 on the Modbus bus."
+        }
+      },
+      "tcp": {
+        "title": "Connect over a network gateway",
+        "description": "Enter the Modbus TCP gateway and the unit's bus address.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "unit_id": "Bus address"
+        },
+        "data_description": {
+          "host": "Host name or IP address of the gateway.",
+          "port": "Modbus TCP port; 502 unless the gateway says otherwise.",
+          "unit_id": "Address 1–247 on the Modbus bus behind the gateway."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the connection",
+        "description": "Change the link or bus address of this TURKOV unit.",
+        "data": {
+          "device": "Serial port",
+          "baudrate": "Baud rate",
+          "parity": "Parity",
+          "stopbits": "Stop bits",
+          "host": "Host",
+          "port": "Port",
+          "unit_id": "Bus address"
+        },
+        "data_description": {
+          "device": "Port connected to the TURKOV unit.",
+          "baudrate": "Baud rate of the Modbus link.",
+          "parity": "Parity of the Modbus link.",
+          "stopbits": "Number of stop bits.",
+          "host": "Host name or IP address of the gateway.",
+          "port": "Modbus TCP port of the gateway.",
+          "unit_id": "Address 1–247 on the Modbus bus."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The TURKOV unit did not answer at {link}, address {address}. Check the address, wiring and bus settings.",
+      "cannot_open_link": "Could not open {link}. Check that the port exists and is not used by another program.",
+      "unsupported_firmware": "The device returned an unsupported TURKOV firmware version.",
+      "connection_conflict": "Another integration already uses {link}. Stop it or choose another link.",
+      "invalid_response": "The device answered at {link}, address {address}, but its data could not be decoded.",
+      "invalid_unit_id": "The bus address must be between 1 and 247.",
+      "unknown": "The connection failed for an unknown reason."
+    },
+    "abort": {
+      "already_configured": "This TURKOV unit is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "d1": {"name": "Outdoor temperature"},
+      "d2": {"name": "Supply air temperature"},
+      "d3": {"name": "Water return temperature"},
+      "d4": {"name": "Heater surface temperature"},
+      "d5": {"name": "Exhaust air temperature"},
+      "d7_temperature": {"name": "D7 temperature"},
+      "d7_humidity": {"name": "D7 humidity"},
+      "dr": {"name": "Temperature after rotor"},
+      "filter": {"name": "Filter contamination"},
+      "m1": {"name": "Supply fan power"},
+      "m2": {"name": "Exhaust fan power"},
+      "current_m1": {"name": "Supply fan current"},
+      "current_m2": {"name": "Exhaust fan current"},
+      "pa_1": {"name": "Supply duct pressure"},
+      "pa_2": {"name": "Exhaust duct pressure"},
+      "wh": {"name": "Valve position"},
+      "airflow_intake": {"name": "Intake airflow"},
+      "airflow_exhaust": {"name": "Exhaust airflow"},
+      "error_code": {"name": "Error code"},
+      "error_name": {"name": "Error description"},
+      "airvalves": {
+        "name": "Air valve state",
+        "state": {
+          "closed": "Closed",
+          "opening": "Opening",
+          "open": "Open",
+          "closing": "Closing"
+        }
+      }
+    },
+    "binary_sensor": {
+      "error": {"name": "Error"},
+      "warning_external_signal": {"name": "External signal"},
+      "warning_low_fan_speed_for_cooler": {"name": "Low fan speed for cooler"},
+      "warning_low_fan_speed_for_humidifier": {"name": "Low fan speed for humidifier"},
+      "warning_forced_fan_speed_reduction": {"name": "Forced fan speed reduction"},
+      "warning_rotor_temperature_sensor_unavailable": {"name": "Rotor temperature sensor unavailable"},
+      "warning_rotor_temperature_sensor_short": {"name": "Rotor temperature sensor short circuit"},
+      "warning_rotor_controller_unavailable": {"name": "Rotor controller unavailable"},
+      "warning_vav_pressure_not_reached": {"name": "VAV pressure not reached"},
+      "warning_disbalance_low_outdoor_temperature": {"name": "Low outdoor temperature for disbalance"},
+      "warning_kitchen_low_outdoor_temperature": {"name": "Low outdoor temperature for kitchen"},
+      "warning_cooling_low_outdoor_temperature": {"name": "Low outdoor temperature for cooling"},
+      "warning_heater_paused_without_supply_fan": {"name": "Heater paused without supply fan"}
+    }
+  }
+}

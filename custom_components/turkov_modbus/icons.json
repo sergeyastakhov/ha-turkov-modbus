@@ -1,0 +1,42 @@
+{
+  "entity": {
+    "sensor": {
+      "d1": {"default": "mdi:thermometer"},
+      "d2": {"default": "mdi:thermometer"},
+      "d3": {"default": "mdi:thermometer"},
+      "d4": {"default": "mdi:thermometer"},
+      "d5": {"default": "mdi:thermometer"},
+      "d7_temperature": {"default": "mdi:thermometer"},
+      "d7_humidity": {"default": "mdi:water-percent"},
+      "dr": {"default": "mdi:thermometer"},
+      "filter": {"default": "mdi:air-filter"},
+      "m1": {"default": "mdi:fan"},
+      "m2": {"default": "mdi:fan"},
+      "current_m1": {"default": "mdi:current-ac"},
+      "current_m2": {"default": "mdi:current-ac"},
+      "pa_1": {"default": "mdi:gauge"},
+      "pa_2": {"default": "mdi:gauge"},
+      "wh": {"default": "mdi:valve"},
+      "airflow_intake": {"default": "mdi:weather-windy"},
+      "airflow_exhaust": {"default": "mdi:weather-windy"},
+      "airvalves": {"default": "mdi:valve"},
+      "error_code": {"default": "mdi:message-alert"},
+      "error_name": {"default": "mdi:message-text"}
+    },
+    "binary_sensor": {
+      "error": {"default": "mdi:alert-circle"},
+      "warning_external_signal": {"default": "mdi:alert-circle"},
+      "warning_low_fan_speed_for_cooler": {"default": "mdi:alert-circle"},
+      "warning_low_fan_speed_for_humidifier": {"default": "mdi:alert-circle"},
+      "warning_forced_fan_speed_reduction": {"default": "mdi:alert-circle"},
+      "warning_rotor_temperature_sensor_unavailable": {"default": "mdi:alert-circle"},
+      "warning_rotor_temperature_sensor_short": {"default": "mdi:alert-circle"},
+      "warning_rotor_controller_unavailable": {"default": "mdi:alert-circle"},
+      "warning_vav_pressure_not_reached": {"default": "mdi:alert-circle"},
+      "warning_disbalance_low_outdoor_temperature": {"default": "mdi:alert-circle"},
+      "warning_kitchen_low_outdoor_temperature": {"default": "mdi:alert-circle"},
+      "warning_cooling_low_outdoor_temperature": {"default": "mdi:alert-circle"},
+      "warning_heater_paused_without_supply_fan": {"default": "mdi:alert-circle"}
+    }
+  }
+}

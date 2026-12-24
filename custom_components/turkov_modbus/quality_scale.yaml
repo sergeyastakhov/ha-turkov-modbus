@@ -1,0 +1,97 @@
+rules:
+  action-setup:
+    status: exempt
+    comment: The read-only integration registers no actions.
+  appropriate-polling:
+    status: done
+    comment: The coordinator reads a snapshot every 15 seconds, a documented device-friendly interval.
+  brands:
+    status: done
+    comment: The bundled brand assets use the TURKOV name and the integration's blue colour.
+  common-modules:
+    status: done
+    comment: Shared entity behaviour is in entity.py and polling is in coordinator.py.
+  config-flow:
+    status: done
+    comment: All setup parameters and the connection check are handled through the UI.
+  config-flow-test-coverage:
+    status: done
+    comment: The config-flow tests cover the menu, both transports, validation errors and reconfigure.
+  dependency-transparency:
+    status: done
+    comment: Protocol parsing is delegated to turkov-modbus-library, pinned in manifest.json.
+  docs-actions:
+    status: exempt
+    comment: The integration exposes no actions.
+  docs-high-level-description:
+    status: done
+    comment: README describes the read-only telemetry integration and its scope.
+  docs-installation-instructions:
+    status: done
+    comment: README explains installation through the UI.
+  docs-removal-instructions:
+    status: done
+    comment: README explains removal of the config entry.
+  entity-event-setup:
+    status: exempt
+    comment: Values are polled through the coordinator; there are no device events.
+  entity-unique-id:
+    status: done
+    comment: Entity ids use the config-entry id and a stable key and survive address changes.
+  has-entity-name:
+    status: done
+    comment: The entity base uses the device name and per-entity translations.
+  runtime-data:
+    status: done
+    comment: The coordinator is stored in entry.runtime_data behind a typed alias.
+  test-before-configure:
+    status: done
+    comment: The flow reads the VERSION and a snapshot through a temporary unit before creating an entry.
+  test-before-setup:
+    status: done
+    comment: The first coordinator refresh raises ConfigEntryNotReady when the device stays silent.
+  unique-config-entry:
+    status: done
+    comment: The unique id is the normalised link plus the bus address.
+  config-entry-unloading:
+    status: done
+    comment: Platforms are unloaded and the shared modbus connection is left open.
+  diagnostics:
+    status: done
+    comment: Diagnostics include versions, profile, last error and raw registers with identifying fields redacted.
+  entity-unavailable:
+    status: done
+    comment: Entities become unavailable after three consecutive failed polls.
+  log-when-unavailable:
+    status: done
+    comment: The coordinator logs one warning on loss and one info on recovery.
+  parallel-updates:
+    status: done
+    comment: PARALLEL_UPDATES is zero in every platform; the coordinator serialises requests.
+  reauthentication-flow:
+    status: exempt
+    comment: Modbus has no credentials; the connection is changed through reconfigure.
+  reconfiguration-flow:
+    status: done
+    comment: Reconfigure validates a new link and reloads the same entry.
+  test-coverage:
+    status: done
+    comment: The full integration test suite covers 98.24% of statements and branches; config flow is 100%.
+  entity-disabled-by-default:
+    status: done
+    comment: Optional sensors and warning bits are registered disabled by default.
+  entity-device-class:
+    status: done
+    comment: Temperature, current, pressure, humidity and volume-flow sensors use their HA classes.
+  entity-translations:
+    status: done
+    comment: Every entity has a translation key in strings.json and both translation files.
+  exception-translations:
+    status: done
+    comment: Setup errors use translated keys and placeholders.
+  icon-translations:
+    status: done
+    comment: icons.json maps every entity translation key to an MDI icon.
+  device-classes:
+    status: exempt
+    comment: No custom device classes are introduced.

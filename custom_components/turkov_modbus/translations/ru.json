@@ -1,0 +1,127 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TURKOV Modbus",
+        "menu_options": {
+          "serial": "Последовательный порт",
+          "tcp": "Сеть"
+        }
+      },
+      "serial": {
+        "title": "Подключение через последовательный порт",
+        "description": "Введите параметры RTU-линии вентустановки.",
+        "data": {
+          "device": "Последовательный порт",
+          "baudrate": "Скорость",
+          "parity": "Чётность",
+          "stopbits": "Стоп-биты",
+          "unit_id": "Адрес на шине"
+        },
+        "data_description": {
+          "device": "Порт, к которому подключена установка TURKOV.",
+          "baudrate": "Заводская настройка — 9600.",
+          "parity": "Заводская настройка — без чётности.",
+          "stopbits": "Заводская настройка — один стоп-бит.",
+          "unit_id": "Адрес от 1 до 247 на шине Modbus."
+        }
+      },
+      "tcp": {
+        "title": "Подключение через сетевой шлюз",
+        "description": "Введите адрес шлюза Modbus TCP и адрес установки на шине.",
+        "data": {
+          "host": "Хост",
+          "port": "Порт",
+          "unit_id": "Адрес на шине"
+        },
+        "data_description": {
+          "host": "Имя хоста или IP-адрес шлюза.",
+          "port": "Порт Modbus TCP; обычно 502.",
+          "unit_id": "Адрес от 1 до 247 на шине Modbus за шлюзом."
+        }
+      },
+      "reconfigure": {
+        "title": "Изменить подключение",
+        "description": "Измените линию или адрес установки TURKOV.",
+        "data": {
+          "device": "Последовательный порт",
+          "baudrate": "Скорость",
+          "parity": "Чётность",
+          "stopbits": "Стоп-биты",
+          "host": "Хост",
+          "port": "Порт",
+          "unit_id": "Адрес на шине"
+        },
+        "data_description": {
+          "device": "Порт, к которому подключена установка TURKOV.",
+          "baudrate": "Скорость линии Modbus.",
+          "parity": "Чётность линии Modbus.",
+          "stopbits": "Число стоп-битов.",
+          "host": "Имя хоста или IP-адрес шлюза.",
+          "port": "Порт Modbus TCP шлюза.",
+          "unit_id": "Адрес от 1 до 247 на шине Modbus."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Установка TURKOV не ответила по адресу {link}, адрес {address}. Проверьте адрес, подключение и параметры шины.",
+      "cannot_open_link": "Не удалось открыть {link}. Проверьте, что порт существует и не занят другой программой.",
+      "unsupported_firmware": "Устройство вернуло неподдерживаемую версию прошивки TURKOV.",
+      "connection_conflict": "Другая интеграция уже использует {link}. Остановите её или выберите другую линию.",
+      "invalid_response": "Устройство ответило по адресу {link}, адрес {address}, но его данные не удалось разобрать.",
+      "invalid_unit_id": "Адрес на шине должен быть от 1 до 247.",
+      "unknown": "Подключение не удалось по неизвестной причине."
+    },
+    "abort": {
+      "already_configured": "Эта установка TURKOV уже настроена."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "d1": {"name": "Уличная температура"},
+      "d2": {"name": "Температура приточного воздуха"},
+      "d3": {"name": "Температура обратной воды"},
+      "d4": {"name": "Температура поверхности нагревателя"},
+      "d5": {"name": "Температура вытяжного воздуха"},
+      "d7_temperature": {"name": "Температура D7"},
+      "d7_humidity": {"name": "Влажность D7"},
+      "dr": {"name": "Температура после ротора"},
+      "filter": {"name": "Загрязнение фильтра"},
+      "m1": {"name": "Мощность приточного вентилятора"},
+      "m2": {"name": "Мощность вытяжного вентилятора"},
+      "current_m1": {"name": "Ток приточного вентилятора"},
+      "current_m2": {"name": "Ток вытяжного вентилятора"},
+      "pa_1": {"name": "Давление в приточном канале"},
+      "pa_2": {"name": "Давление в вытяжном канале"},
+      "wh": {"name": "Положение клапана"},
+      "airflow_intake": {"name": "Расход приточного воздуха"},
+      "airflow_exhaust": {"name": "Расход вытяжного воздуха"},
+      "error_code": {"name": "Код ошибки"},
+      "error_name": {"name": "Расшифровка ошибки"},
+      "airvalves": {
+        "name": "Состояние воздушных заслонок",
+        "state": {
+          "closed": "Закрыты",
+          "opening": "Открываются",
+          "open": "Открыты",
+          "closing": "Закрываются"
+        }
+      }
+    },
+    "binary_sensor": {
+      "error": {"name": "Ошибка"},
+      "warning_external_signal": {"name": "Внешний сигнал"},
+      "warning_low_fan_speed_for_cooler": {"name": "Низкая скорость вентиляторов для охладителя"},
+      "warning_low_fan_speed_for_humidifier": {"name": "Низкая скорость вентиляторов для увлажнителя"},
+      "warning_forced_fan_speed_reduction": {"name": "Принудительное снижение скорости вентиляторов"},
+      "warning_rotor_temperature_sensor_unavailable": {"name": "Нет связи с датчиком температуры ротора"},
+      "warning_rotor_temperature_sensor_short": {"name": "Короткое замыкание датчика температуры ротора"},
+      "warning_rotor_controller_unavailable": {"name": "Нет связи с блоком управления ротором"},
+      "warning_vav_pressure_not_reached": {"name": "Не достигнуто давление VAV"},
+      "warning_disbalance_low_outdoor_temperature": {"name": "Низкая уличная температура для дисбаланса"},
+      "warning_kitchen_low_outdoor_temperature": {"name": "Низкая уличная температура для кухни"},
+      "warning_cooling_low_outdoor_temperature": {"name": "Низкая уличная температура для охлаждения"},
+      "warning_heater_paused_without_supply_fan": {"name": "Нагреватель приостановлен без приточного вентилятора"}
+    }
+  }
+}

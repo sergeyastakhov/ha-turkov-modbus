@@ -7,7 +7,7 @@ rules:
     comment: The coordinator reads a snapshot every 15 seconds, a documented device-friendly interval.
   brands:
     status: done
-    comment: The bundled brand assets use the TURKOV name and the integration's blue colour.
+    comment: Official TURKOV wordmark per LOGOBOOK 2025 and official site icon; sizes and clear space checked.
   common-modules:
     status: done
     comment: Shared entity behaviour is in entity.py and polling is in coordinator.py.

@@ -1,12 +1,14 @@
+**English** | [Русский](README.ru.md)
+
 # TURKOV Modbus for Home Assistant
 
 Read-only Home Assistant integration for TURKOV ventilation units over Modbus RTU or a
 Modbus TCP gateway. It uses the separate `turkov_modbus` domain so it can coexist with
 the cloud/HTTP `turkov` integration.
 
-![Вентиляционная установка TURKOV Zenit Heco](docs/images/turkov-ventilation-unit.jpg)
+![TURKOV Zenit Heco ventilation unit](docs/images/turkov-ventilation-unit.jpg)
 
-*Фото: [TURKOV, материалы для дилеров — раздел «Фото оборудования»](https://turkov.ru/clients/downloads/) (Zenit Heco X 560 E). Права принадлежат ООО «Турков».*
+*Photo: [TURKOV dealer materials — Equipment photos](https://turkov.ru/clients/downloads/) (Zenit Heco X 560 E). Copyright TURKOV LLC.*
 
 ## Requirements
 

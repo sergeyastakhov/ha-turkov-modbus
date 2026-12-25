@@ -44,6 +44,10 @@ jobs:
 
   hacs:
     runs-on: ubuntu-latest
+    env:
+      # HACS downloads hacs.json via a raw URL built from the branch ref; a full
+      # commit SHA avoids refname handling bugs in the HACS action.
+      REPOSITORY_REF: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/checkout@v7
       - uses: hacs/action@main

@@ -21,22 +21,10 @@
       "airflow_exhaust": {"default": "mdi:weather-windy"},
       "airvalves": {"default": "mdi:valve"},
       "error_code": {"default": "mdi:message-alert"},
-      "error_name": {"default": "mdi:message-text"}
+      "warnings": {"default": "mdi:alert-outline"}
     },
     "binary_sensor": {
-      "error": {"default": "mdi:alert-circle"},
-      "warning_external_signal": {"default": "mdi:alert-circle"},
-      "warning_low_fan_speed_for_cooler": {"default": "mdi:alert-circle"},
-      "warning_low_fan_speed_for_humidifier": {"default": "mdi:alert-circle"},
-      "warning_forced_fan_speed_reduction": {"default": "mdi:alert-circle"},
-      "warning_rotor_temperature_sensor_unavailable": {"default": "mdi:alert-circle"},
-      "warning_rotor_temperature_sensor_short": {"default": "mdi:alert-circle"},
-      "warning_rotor_controller_unavailable": {"default": "mdi:alert-circle"},
-      "warning_vav_pressure_not_reached": {"default": "mdi:alert-circle"},
-      "warning_disbalance_low_outdoor_temperature": {"default": "mdi:alert-circle"},
-      "warning_kitchen_low_outdoor_temperature": {"default": "mdi:alert-circle"},
-      "warning_cooling_low_outdoor_temperature": {"default": "mdi:alert-circle"},
-      "warning_heater_paused_without_supply_fan": {"default": "mdi:alert-circle"}
+      "error": {"default": "mdi:alert-circle"}
     }
   }
 }

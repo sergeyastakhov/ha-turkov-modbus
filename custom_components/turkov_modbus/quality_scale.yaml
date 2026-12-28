@@ -4,7 +4,7 @@ rules:
     comment: The read-only integration registers no actions.
   appropriate-polling:
     status: done
-    comment: The coordinator reads a snapshot every 15 seconds, a documented device-friendly interval.
+    comment: The coordinator reads State every 15 seconds and Settings at startup and every fourth State poll.
   brands:
     status: done
     comment: Official TURKOV wordmark per LOGOBOOK 2025 and official site icon; sizes and clear space checked.
@@ -76,10 +76,10 @@ rules:
     comment: Reconfigure validates a new link and reloads the same entry.
   test-coverage:
     status: done
-    comment: The full integration test suite covers 98.24% of statements and branches; config flow is 100%.
+    comment: The full integration test suite covers 96.75% of statements and branches; config flow is 100%.
   entity-disabled-by-default:
     status: done
-    comment: Optional sensors and warning bits are registered disabled by default.
+    comment: Optional measurement sensors are registered disabled by default.
   entity-device-class:
     status: done
     comment: Temperature, current, pressure, humidity and volume-flow sensors use their HA classes.
@@ -95,3 +95,6 @@ rules:
   device-classes:
     status: exempt
     comment: No custom device classes are introduced.
+  repair-issues:
+    status: done
+    comment: Active errors and warning bits create translated repairs that are removed when the condition clears.

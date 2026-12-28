@@ -17,6 +17,7 @@ from turkov_modbus_library import (
 )
 
 from .const import DOMAIN, MAX_CONSECUTIVE_FAILURES, SCAN_INTERVAL, SETTINGS_EVERY
+from .repairs import async_update_repairs
 
 if TYPE_CHECKING:
     from homeassistant.config_entries import ConfigEntry
@@ -94,4 +95,5 @@ class TurkovCoordinator(DataUpdateCoordinator[State]):
             except (ModbusError, TurkovError) as err:
                 self.last_error = f"{type(err).__name__}: {err}"
                 _LOGGER.debug("%s: could not read settings: %s", self.name, err)
+        async_update_repairs(self.hass, self, state)
         return state

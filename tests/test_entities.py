@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import issue_registry as ir
 
 from custom_components.turkov_modbus.const import DOMAIN
 
@@ -17,6 +18,21 @@ if TYPE_CHECKING:
 def _entity_id(hass: HomeAssistant, entry: MockConfigEntry, platform: str, key: str) -> str | None:
     """Find one entity by its stable unique id."""
     return er.async_get(hass).async_get_entity_id(platform, DOMAIN, f"{entry.entry_id}_{key}")
+
+
+def _issue(hass: HomeAssistant, entry: MockConfigEntry, suffix: str):
+    """Return one issue created for this config entry."""
+    return ir.async_get(hass).async_get_issue(DOMAIN, f"{entry.entry_id}_{suffix}")
+
+
+def _issue_suffixes(hass: HomeAssistant, entry: MockConfigEntry) -> set[str]:
+    """Return suffixes of all issues owned by this config entry."""
+    prefix = f"{entry.entry_id}_"
+    return {
+        issue_id.removeprefix(prefix)
+        for domain, issue_id in ir.async_get(hass).issues
+        if domain == DOMAIN and issue_id.startswith(prefix)
+    }
 
 
 async def test_measurement_sensors_and_units(
@@ -47,33 +63,34 @@ async def test_measurement_sensors_and_units(
 async def test_optional_sensors_are_disabled_or_absent(
     hass: HomeAssistant, loaded_entry: MockConfigEntry
 ) -> None:
-    """2.13 has DR but no airflow/air-valve entities; warnings are disabled flags."""
+    """2.13 has DR and a warning mask but no airflow/air-valve or warning flags."""
     registry = er.async_get(hass)
     dr = _entity_id(hass, loaded_entry, "sensor", "dr")
     assert dr is not None
     assert registry.async_get(dr).disabled_by is not None  # type: ignore[union-attr]
     assert _entity_id(hass, loaded_entry, "sensor", "airflow_intake") is None
     assert _entity_id(hass, loaded_entry, "sensor", "airvalves") is None
-    warning = _entity_id(hass, loaded_entry, "binary_sensor", "warning_external_signal")
-    assert warning is not None
-    assert registry.async_get(warning).disabled_by is not None  # type: ignore[union-attr]
+    warnings = _entity_id(hass, loaded_entry, "sensor", "warnings")
+    assert warnings is not None
+    assert hass.states.get(warnings).state == "0"  # type: ignore[union-attr]
+    assert registry.async_get(warnings).disabled_by is None  # type: ignore[union-attr]
+    assert _entity_id(hass, loaded_entry, "binary_sensor", "warning_external_signal") is None
 
 
 async def test_error_flag_and_code_are_available(
     hass: HomeAssistant, loaded_entry: MockConfigEntry
 ) -> None:
-    """ERROR=0 shows as a normal problem flag and a diagnostic code sensor."""
+    """ERROR=0 shows as a normal problem flag, diagnostics and no repair."""
     error_id = _entity_id(hass, loaded_entry, "binary_sensor", "error")
     assert error_id is not None
     assert hass.states.get(error_id).state == "off"  # type: ignore[union-attr]
     code_id = _entity_id(hass, loaded_entry, "sensor", "error_code")
     assert code_id is not None
-    name_id = _entity_id(hass, loaded_entry, "sensor", "error_name")
-    assert name_id is not None
     state = hass.states.get(code_id)
     assert state is not None
     assert state.state == "0"
-    assert hass.states.get(name_id).state == "unknown"  # type: ignore[union-attr]
+    assert _entity_id(hass, loaded_entry, "sensor", "error_name") is None
+    assert _issue_suffixes(hass, loaded_entry) == set()
     record = er.async_get(hass).async_get(code_id)
     assert record is not None
     assert record.entity_category == "diagnostic"
@@ -113,46 +130,109 @@ async def test_unknown_error_code_is_still_a_problem(
     loaded_entry: MockConfigEntry,
     mock_unit: object,
 ) -> None:
-    """An undocumented nonzero ERROR code turns the problem flag on."""
+    """An undocumented nonzero ERROR code turns the flag and repair on."""
     mock_unit.input[0x0107] = 250  # type: ignore[attr-defined]
     await loaded_entry.runtime_data.async_refresh()
     await hass.async_block_till_done()
     error_id = _entity_id(hass, loaded_entry, "binary_sensor", "error")
     code_id = _entity_id(hass, loaded_entry, "sensor", "error_code")
-    name_id = _entity_id(hass, loaded_entry, "sensor", "error_name")
     assert error_id is not None
     assert code_id is not None
-    assert name_id is not None
     assert hass.states.get(error_id).state == "on"  # type: ignore[union-attr]
     assert hass.states.get(code_id).state == "250"  # type: ignore[union-attr]
-    assert hass.states.get(name_id).state == "unknown"  # type: ignore[union-attr]
+    assert _entity_id(hass, loaded_entry, "sensor", "error_name") is None
+    issue = _issue(hass, loaded_entry, "error")
+    assert issue is not None
+    assert issue.active is True
+    assert issue.translation_key == "error_active"
+    assert issue.translation_placeholders == {
+        "name": loaded_entry.title,
+        "code": "250",
+        "error_name": "unknown",
+    }
 
 
-async def test_known_error_code_has_textual_description(
+async def test_known_error_code_repair_and_clears_when_error_goes(
     hass: HomeAssistant,
     loaded_entry: MockConfigEntry,
     mock_unit: object,
 ) -> None:
-    """A documented nonzero ERROR code exposes its library label as text."""
+    """A known ERROR code creates a repair with its label; code 0 removes it."""
     mock_unit.input[0x0107] = 2  # type: ignore[attr-defined]
     await loaded_entry.runtime_data.async_refresh()
     await hass.async_block_till_done()
     code_id = _entity_id(hass, loaded_entry, "sensor", "error_code")
-    name_id = _entity_id(hass, loaded_entry, "sensor", "error_name")
     assert code_id is not None
-    assert name_id is not None
     assert hass.states.get(code_id).state == "2"  # type: ignore[union-attr]
-    assert hass.states.get(name_id).state == "FTR"  # type: ignore[union-attr]
+    issue = _issue(hass, loaded_entry, "error")
+    assert issue is not None
+    assert issue.translation_key == "error_active"
+    assert issue.translation_placeholders == {
+        "name": loaded_entry.title,
+        "code": "2",
+        "error_name": "FTR",
+    }
+    mock_unit.input[0x0107] = 0  # type: ignore[attr-defined]
+    await loaded_entry.runtime_data.async_refresh()
+    await hass.async_block_till_done()
+    assert _issue(hass, loaded_entry, "error") is None
+
+
+async def test_warning_mask_creates_and_clears_repairs(
+    hass: HomeAssistant,
+    loaded_entry: MockConfigEntry,
+    mock_unit: object,
+) -> None:
+    """One warning bitmask sensor drives repairs, which clear with their bits."""
+    mock_unit.input[0x012A] = (1 << 0) | (1 << 8)  # type: ignore[attr-defined]
+    await loaded_entry.runtime_data.async_refresh()
+    await hass.async_block_till_done()
+    sensor_id = _entity_id(hass, loaded_entry, "sensor", "warnings")
+    assert sensor_id is not None
+    assert hass.states.get(sensor_id).state == "257"  # type: ignore[union-attr]
+    assert _issue_suffixes(hass, loaded_entry) == {
+        "warning_external_signal",
+        "warning_disbalance_low_outdoor_temperature",
+    }
+    external = _issue(hass, loaded_entry, "warning_external_signal")
+    assert external is not None
+    assert external.translation_key == "warning_external_signal"
+    assert external.translation_placeholders == {
+        "name": loaded_entry.title,
+        "bit": "0",
+    }
+
+    mock_unit.input[0x012A] = 0  # type: ignore[attr-defined]
+    await loaded_entry.runtime_data.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get(sensor_id).state == "0"  # type: ignore[union-attr]
+    assert _issue_suffixes(hass, loaded_entry) == set()
+
+
+async def test_unknown_warning_bit_stays_in_mask_without_repair(
+    hass: HomeAssistant,
+    loaded_entry: MockConfigEntry,
+    mock_unit: object,
+) -> None:
+    """Undocumented warning bits are preserved but do not invent an issue."""
+    mock_unit.input[0x012A] = 1 << 15  # type: ignore[attr-defined]
+    await loaded_entry.runtime_data.async_refresh()
+    await hass.async_block_till_done()
+    sensor_id = _entity_id(hass, loaded_entry, "sensor", "warnings")
+    assert sensor_id is not None
+    assert hass.states.get(sensor_id).state == str(1 << 15)  # type: ignore[union-attr]
+    assert _issue_suffixes(hass, loaded_entry) == set()
 
 
 async def test_212_has_no_warning_or_214_entities(
     hass: HomeAssistant, mock_unit: object, mock_entry: MockConfigEntry
 ) -> None:
-    """A pre-2.13 profile creates neither warning flags nor 2.14 sensors."""
+    """A pre-2.13 profile creates neither a warning mask nor 2.14 sensors."""
     mock_unit.input[0x0100] = 212  # type: ignore[attr-defined]
     mock_entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(mock_entry.entry_id)
     await hass.async_block_till_done()
+    assert _entity_id(hass, mock_entry, "sensor", "warnings") is None
     assert _entity_id(hass, mock_entry, "binary_sensor", "warning_external_signal") is None
     assert _entity_id(hass, mock_entry, "sensor", "airflow_intake") is None
     assert _entity_id(hass, mock_entry, "sensor", "airvalves") is None

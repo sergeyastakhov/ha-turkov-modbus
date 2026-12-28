@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
-from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any
 from unittest.mock import patch
 
@@ -13,11 +12,6 @@ from modbus_connection import ModbusConnectionError, ModbusTimeoutError
 from turkov_modbus_library import ProtocolDecodeError
 
 from custom_components.turkov_modbus import async_migrate_entry
-from custom_components.turkov_modbus.binary_sensor import (
-    _warning_descriptions,
-    _warning_is_set,
-    _warning_value,
-)
 from custom_components.turkov_modbus.config_flow import _error_key
 from custom_components.turkov_modbus.helpers import (
     _normalized_serial_path,
@@ -80,11 +74,3 @@ async def test_migration_handler_is_a_noop(
     """The first release's migration handler returns true."""
     mock_entry.add_to_hass(hass)
     assert await async_migrate_entry(hass, mock_entry) is True
-
-
-def test_warning_helpers_handle_a_profile_without_warnings() -> None:
-    """A profile without WARNINGS yields no warning flags and None values."""
-    state = SimpleNamespace(warnings=None)
-    assert _warning_descriptions(state) == ()
-    assert _warning_is_set(state, "external_signal") is None
-    assert _warning_value("external_signal")(state) is None

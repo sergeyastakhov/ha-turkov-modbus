@@ -50,8 +50,10 @@ The first release exposes read-only telemetry:
 - fan currents in amperes;
 - pressure and valve-position values where supported;
 - airflow and air-valve state on 2.14;
-- the raw error code, its textual label and a problem binary sensor;
-- documented warning bits as disabled-by-default diagnostic flags.
+- the raw error code and a problem binary sensor;
+- one diagnostic bitmask sensor for the documented warning bits;
+- repair issues for an active error and each active warning bit, with their decoded
+  text; each repair disappears automatically when its condition clears.
 
 The device card shows the model family from `NAME` when known and the firmware minor
 version. Firmware 2.13 was tested on a live TURKOV unit; other profiles are based on

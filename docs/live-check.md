@@ -23,8 +23,11 @@ and [research log](https://github.com/sergeyastakhov/turkov-modbus-library/blob/
 3. Load the 2.13 unit and compare D1, D2, D5, D7 temperature/humidity, filter percent, fan
    power M1/M2 and currents with the panel. Confirm the units and disabled-by-default state
    of optional entities.
-4. Check that `ERROR = 0` gives a problem flag of off and a diagnostic error-code sensor of
-   0. Check that the documented warning flags exist for 2.13 and are disabled by default.
+4. Check that `ERROR = 0` gives a problem flag of off, a diagnostic error-code sensor of 0
+   and no error repair. Check that the diagnostic warning-mask sensor exists for 2.13 and
+   reads 0, with no warning repairs. If a documented warning bit or a nonzero ERROR becomes
+   active, check that a repair with its decoded text appears and disappears again when the
+   bit or error clears.
 5. Pull the power or otherwise silence the unit. The first two failed polls should keep the
    last state; the third should make entities unavailable without reloading the entry.
    Restore the connection and check that the entity values return automatically.

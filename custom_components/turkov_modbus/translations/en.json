@@ -76,6 +76,60 @@
       "already_configured": "This TURKOV unit is already configured."
     }
   },
+  "issues": {
+    "error_active": {
+      "title": "TURKOV unit error: {error_name}",
+      "description": "The unit {name} reports error code {code} ({error_name})."
+    },
+    "warning_external_signal": {
+      "title": "TURKOV warning: external signal",
+      "description": "The unit {name} reports warning bit {bit}: input D9 is closed."
+    },
+    "warning_low_fan_speed_for_cooler": {
+      "title": "TURKOV warning: low fan speed for cooler",
+      "description": "The unit {name} reports warning bit {bit}: fan speed is too low to enable the cooler."
+    },
+    "warning_low_fan_speed_for_humidifier": {
+      "title": "TURKOV warning: low fan speed for humidifier",
+      "description": "The unit {name} reports warning bit {bit}: fan speed is too low to enable the humidifier."
+    },
+    "warning_forced_fan_speed_reduction": {
+      "title": "TURKOV warning: forced fan speed reduction",
+      "description": "The unit {name} reports warning bit {bit}: fan speed has been forcibly reduced."
+    },
+    "warning_rotor_temperature_sensor_unavailable": {
+      "title": "TURKOV warning: rotor temperature sensor unavailable",
+      "description": "The unit {name} reports warning bit {bit}: no communication with the rotary heat exchanger temperature sensor."
+    },
+    "warning_rotor_temperature_sensor_short": {
+      "title": "TURKOV warning: rotor temperature sensor short circuit",
+      "description": "The unit {name} reports warning bit {bit}: short circuit of the rotary heat exchanger temperature sensor."
+    },
+    "warning_rotor_controller_unavailable": {
+      "title": "TURKOV warning: rotor controller unavailable",
+      "description": "The unit {name} reports warning bit {bit}: no communication with the rotary heat exchanger controller."
+    },
+    "warning_vav_pressure_not_reached": {
+      "title": "TURKOV warning: VAV pressure not reached",
+      "description": "The unit {name} reports warning bit {bit}: the unit cannot reach the requested pressure in VAV mode."
+    },
+    "warning_disbalance_low_outdoor_temperature": {
+      "title": "TURKOV warning: low outdoor temperature for disbalance",
+      "description": "The unit {name} reports warning bit {bit}: outdoor temperature is below the minimum for Disbalance mode."
+    },
+    "warning_kitchen_low_outdoor_temperature": {
+      "title": "TURKOV warning: low outdoor temperature for kitchen",
+      "description": "The unit {name} reports warning bit {bit}: outdoor temperature is below the minimum for Kitchen mode."
+    },
+    "warning_cooling_low_outdoor_temperature": {
+      "title": "TURKOV warning: low outdoor temperature for cooling",
+      "description": "The unit {name} reports warning bit {bit}: outdoor temperature is below the minimum for Cooling mode."
+    },
+    "warning_heater_paused_without_supply_fan": {
+      "title": "TURKOV warning: heater paused without supply fan",
+      "description": "The unit {name} reports warning bit {bit}: heater operation is paused because the supply fan is off in Disbalance mode."
+    }
+  },
   "entity": {
     "sensor": {
       "d1": {"name": "Outdoor temperature"},
@@ -97,7 +151,7 @@
       "airflow_intake": {"name": "Intake airflow"},
       "airflow_exhaust": {"name": "Exhaust airflow"},
       "error_code": {"name": "Error code"},
-      "error_name": {"name": "Error description"},
+      "warnings": {"name": "Warning bitmask"},
       "airvalves": {
         "name": "Air valve state",
         "state": {
@@ -109,19 +163,7 @@
       }
     },
     "binary_sensor": {
-      "error": {"name": "Error"},
-      "warning_external_signal": {"name": "External signal"},
-      "warning_low_fan_speed_for_cooler": {"name": "Low fan speed for cooler"},
-      "warning_low_fan_speed_for_humidifier": {"name": "Low fan speed for humidifier"},
-      "warning_forced_fan_speed_reduction": {"name": "Forced fan speed reduction"},
-      "warning_rotor_temperature_sensor_unavailable": {"name": "Rotor temperature sensor unavailable"},
-      "warning_rotor_temperature_sensor_short": {"name": "Rotor temperature sensor short circuit"},
-      "warning_rotor_controller_unavailable": {"name": "Rotor controller unavailable"},
-      "warning_vav_pressure_not_reached": {"name": "VAV pressure not reached"},
-      "warning_disbalance_low_outdoor_temperature": {"name": "Low outdoor temperature for disbalance"},
-      "warning_kitchen_low_outdoor_temperature": {"name": "Low outdoor temperature for kitchen"},
-      "warning_cooling_low_outdoor_temperature": {"name": "Low outdoor temperature for cooling"},
-      "warning_heater_paused_without_supply_fan": {"name": "Heater paused without supply fan"}
+      "error": {"name": "Error"}
     }
   }
 }

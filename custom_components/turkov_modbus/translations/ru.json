@@ -76,6 +76,60 @@
       "already_configured": "Эта установка TURKOV уже настроена."
     }
   },
+  "issues": {
+    "error_active": {
+      "title": "Ошибка установки TURKOV: {error_name}",
+      "description": "Установка {name} сообщает код ошибки {code} ({error_name})."
+    },
+    "warning_external_signal": {
+      "title": "Предупреждение TURKOV: внешний сигнал",
+      "description": "Установка {name} сообщает предупреждение (бит {bit}): замкнут вход D9."
+    },
+    "warning_low_fan_speed_for_cooler": {
+      "title": "Предупреждение TURKOV: низкая скорость вентиляторов для охладителя",
+      "description": "Установка {name} сообщает предупреждение (бит {bit}): низкая скорость вентиляторов для включения охладителя."
+    },
+    "warning_low_fan_speed_for_humidifier": {
+      "title": "Предупреждение TURKOV: низкая скорость вентиляторов для увлажнителя",
+      "description": "Установка {name} сообщает предупреждение (бит {bit}): низкая скорость вентиляторов для включения увлажнителя."
+    },
+    "warning_forced_fan_speed_reduction": {
+      "title": "Предупреждение TURKOV: принудительное снижение скорости вентиляторов",
+      "description": "Установка {name} сообщает предупреждение (бит {bit}): принудительное снижение скорости вентиляторов."
+    },
+    "warning_rotor_temperature_sensor_unavailable": {
+      "title": "Предупреждение TURKOV: нет связи с датчиком температуры ротора",
+      "description": "Установка {name} сообщает предупреждение (бит {bit}): нет связи с датчиком температуры роторного рекуператора."
+    },
+    "warning_rotor_temperature_sensor_short": {
+      "title": "Предупреждение TURKOV: короткое замыкание датчика температуры ротора",
+      "description": "Установка {name} сообщает предупреждение (бит {bit}): короткое замыкание датчика температуры роторного рекуператора."
+    },
+    "warning_rotor_controller_unavailable": {
+      "title": "Предупреждение TURKOV: нет связи с контроллером ротора",
+      "description": "Установка {name} сообщает предупреждение (бит {bit}): нет связи с контроллером роторного рекуператора."
+    },
+    "warning_vav_pressure_not_reached": {
+      "title": "Предупреждение TURKOV: давление VAV не достигнуто",
+      "description": "Установка {name} сообщает предупреждение (бит {bit}): установка не может достичь указанного давления в режиме VAV."
+    },
+    "warning_disbalance_low_outdoor_temperature": {
+      "title": "Предупреждение TURKOV: низкая уличная температура для дисбаланса",
+      "description": "Установка {name} сообщает предупреждение (бит {bit}): уличная температура ниже минимального значения для режима «Дисбаланс»."
+    },
+    "warning_kitchen_low_outdoor_temperature": {
+      "title": "Предупреждение TURKOV: низкая уличная температура для кухни",
+      "description": "Установка {name} сообщает предупреждение (бит {bit}): уличная температура ниже минимального значения для режима «Кухня»."
+    },
+    "warning_cooling_low_outdoor_temperature": {
+      "title": "Предупреждение TURKOV: низкая уличная температура для охлаждения",
+      "description": "Установка {name} сообщает предупреждение (бит {bit}): уличная температура ниже минимального значения для режима «Охлаждение»."
+    },
+    "warning_heater_paused_without_supply_fan": {
+      "title": "Предупреждение TURKOV: нагреватель приостановлен без приточного вентилятора",
+      "description": "Установка {name} сообщает предупреждение (бит {bit}): работа нагревателя приостановлена из-за отключённого приточного вентилятора согласно настройкам режима «Дисбаланс»."
+    }
+  },
   "entity": {
     "sensor": {
       "d1": {"name": "Уличная температура"},
@@ -97,7 +151,7 @@
       "airflow_intake": {"name": "Расход приточного воздуха"},
       "airflow_exhaust": {"name": "Расход вытяжного воздуха"},
       "error_code": {"name": "Код ошибки"},
-      "error_name": {"name": "Расшифровка ошибки"},
+      "warnings": {"name": "Маска предупреждений"},
       "airvalves": {
         "name": "Состояние воздушных заслонок",
         "state": {
@@ -109,19 +163,7 @@
       }
     },
     "binary_sensor": {
-      "error": {"name": "Ошибка"},
-      "warning_external_signal": {"name": "Внешний сигнал"},
-      "warning_low_fan_speed_for_cooler": {"name": "Низкая скорость вентиляторов для охладителя"},
-      "warning_low_fan_speed_for_humidifier": {"name": "Низкая скорость вентиляторов для увлажнителя"},
-      "warning_forced_fan_speed_reduction": {"name": "Принудительное снижение скорости вентиляторов"},
-      "warning_rotor_temperature_sensor_unavailable": {"name": "Нет связи с датчиком температуры ротора"},
-      "warning_rotor_temperature_sensor_short": {"name": "Короткое замыкание датчика температуры ротора"},
-      "warning_rotor_controller_unavailable": {"name": "Нет связи с блоком управления ротором"},
-      "warning_vav_pressure_not_reached": {"name": "Не достигнуто давление VAV"},
-      "warning_disbalance_low_outdoor_temperature": {"name": "Низкая уличная температура для дисбаланса"},
-      "warning_kitchen_low_outdoor_temperature": {"name": "Низкая уличная температура для кухни"},
-      "warning_cooling_low_outdoor_temperature": {"name": "Низкая уличная температура для охлаждения"},
-      "warning_heater_paused_without_supply_fan": {"name": "Нагреватель приостановлен без приточного вентилятора"}
+      "error": {"name": "Ошибка"}
     }
   }
 }

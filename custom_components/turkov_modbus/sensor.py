@@ -101,13 +101,14 @@ DIAGNOSTICS: tuple[TurkovSensorDescription, ...] = (
         source_attr="error_code",
         value_fn=lambda state: state.error_code,
     ),
-    TurkovSensorDescription(
-        key="error_name",
-        translation_key="error_name",
-        entity_category=EntityCategory.DIAGNOSTIC,
-        source_attr="error_name",
-        value_fn=lambda state: state.error_name,
-    ),
+)
+
+WARNINGS: TurkovSensorDescription = TurkovSensorDescription(
+    key="warnings",
+    translation_key="warnings",
+    entity_category=EntityCategory.DIAGNOSTIC,
+    source_attr="warnings",
+    value_fn=lambda state: state.warnings.raw if state.warnings is not None else None,
 )
 
 
@@ -129,7 +130,12 @@ AIRVALVES: TurkovSensorDescription = TurkovSensorDescription(
     value_fn=_airvalve_name,
 )
 
-ALL_SENSORS: tuple[TurkovSensorDescription, ...] = (*MEASUREMENTS, *DIAGNOSTICS, AIRVALVES)
+ALL_SENSORS: tuple[TurkovSensorDescription, ...] = (
+    *MEASUREMENTS,
+    *DIAGNOSTICS,
+    WARNINGS,
+    AIRVALVES,
+)
 
 
 async def async_setup_entry(

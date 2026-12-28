@@ -1,4 +1,4 @@
-"""Problem flags for the current error code and documented warning bits."""
+"""Problem flag for the current error code."""
 
 from __future__ import annotations
 
@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING
 
 from homeassistant.components.binary_sensor import BinarySensorEntity, BinarySensorEntityDescription
 from homeassistant.components.binary_sensor.const import BinarySensorDeviceClass
-from homeassistant.const import EntityCategory
 
 from .entity import TurkovEntity
 
@@ -37,20 +36,6 @@ def _has_error(snapshot: State) -> bool:
     return bool(code)
 
 
-def _warning_is_set(snapshot: State, name: str) -> bool | None:
-    """Read one documented warning bit or report it as unknown."""
-    return snapshot.warnings.is_set(name) if snapshot.warnings else None
-
-
-def _warning_value(name: str) -> Callable[[State], bool | None]:
-    """Return a value function that reads one warning name."""
-
-    def _value(snapshot: State) -> bool | None:
-        return _warning_is_set(snapshot, name)
-
-    return _value
-
-
 ERROR: TurkovBinarySensorDescription = TurkovBinarySensorDescription(
     key="error",
     translation_key="error",
@@ -59,35 +44,14 @@ ERROR: TurkovBinarySensorDescription = TurkovBinarySensorDescription(
 )
 
 
-def _warning_descriptions(
-    snapshot: State,
-) -> tuple[TurkovBinarySensorDescription, ...]:
-    """Build one disabled diagnostic flag for every documented warning bit."""
-    warnings = snapshot.warnings
-    if warnings is None:
-        return ()
-    return tuple(
-        TurkovBinarySensorDescription(
-            key=f"warning_{name}",
-            translation_key=f"warning_{name}",
-            device_class=BinarySensorDeviceClass.PROBLEM,
-            entity_category=EntityCategory.DIAGNOSTIC,
-            entity_registry_enabled_default=False,
-            value_fn=_warning_value(name),
-        )
-        for _bit, name in warnings.names
-    )
-
-
 async def async_setup_entry(
     hass: HomeAssistant,  # noqa: ARG001
     entry: TurkovConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    """Add the error flag and the documented warning flags of this profile."""
+    """Add the error flag of this entry."""
     coordinator = entry.runtime_data
-    descriptions = (ERROR, *_warning_descriptions(coordinator.data))
-    async_add_entities(TurkovBinarySensor(coordinator, description) for description in descriptions)
+    async_add_entities((TurkovBinarySensor(coordinator, ERROR),))
 
 
 class TurkovBinarySensor(TurkovEntity, BinarySensorEntity):

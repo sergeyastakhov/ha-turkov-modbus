@@ -9,7 +9,7 @@ from homeassistant.const import Platform
 DOMAIN: Final = "turkov_modbus"
 NAME: Final = "TURKOV Modbus"
 MANUFACTURER: Final = "TURKOV"
-INTEGRATION_VERSION: Final = "0.1.0"
+INTEGRATION_VERSION: Final = "0.1.1"
 
 CONF_TYPE: Final = "type"
 CONF_BAUDRATE: Final = "baudrate"

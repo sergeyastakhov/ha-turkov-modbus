@@ -13,5 +13,5 @@
   "loggers": ["turkov_modbus_library", "modbus_connection", "tmodbus"],
   "quality_scale": "bronze",
   "requirements": ["turkov-modbus-library==0.1.0"],
-  "version": "0.1.0"
+  "version": "0.1.1"
 }

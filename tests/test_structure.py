@@ -22,7 +22,7 @@ def test_manifest_is_an_exact_pinned_read_only_device() -> None:
     """The manifest declares the expected domain, dependency and version."""
     manifest = json.loads((COMPONENT / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["domain"] == "turkov_modbus"
-    assert manifest["version"] == "0.1.0"
+    assert manifest["version"] == "0.1.1"
     assert manifest["quality_scale"] == "bronze"
     assert manifest["requirements"] == ["turkov-modbus-library==0.1.0"]
     assert manifest["dependencies"] == ["modbus"]
